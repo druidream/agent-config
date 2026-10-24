@@ -1,0 +1,6 @@
+interface:
+  display_name: "Linear Create"
+  short_description: "Draft issue creation batches for Luna"
+  default_prompt: "Use $linear-create to prepare a local issue creation batch for Luna."
+policy:
+  allow_implicit_invocation: false

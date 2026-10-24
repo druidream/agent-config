@@ -1,0 +1,6 @@
+interface:
+  display_name: "Linear Update"
+  short_description: "Draft ticket patches and review walkthroughs"
+  default_prompt: "Use $linear-update to prepare a local ticket change document and review walkthrough for Luna."
+policy:
+  allow_implicit_invocation: false
