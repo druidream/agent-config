@@ -23,10 +23,12 @@ Before drafting an executable review transition, confirm implementation and requ
 
 Use [walkthrough guidance](references/walkthrough.md) to write a new standalone comment for each review attempt. Explain behavior and architecture, not every file. Report evidence per AC without editing or ticking the original checkboxes. Explicitly list not-verified criteria, known limitations, and the user's manual review work.
 
+Populate the patch format's `review_gate` from verified evidence; Luna validates these fields and does not evaluate the walkthrough content.
+
 Order the batch: add walkthrough comment first, then `In Progress` to `In Review`, with the status operation depending on confirmed comment success. A local draft alone does not satisfy publication. Do not claim a ticket entered review until Luna's receipt confirms it.
 
 For rework, preserve the prior walkthrough and append a new revision covering failed criteria, fixes, new verification, and focused retest instructions. A return to `In Progress` requires concrete review findings, not a guessed failure.
 
 ## Deliver
 
-Validate payload paths, stable IDs, exact before/after values, operation ordering, and readiness. Give the user the document path and unresolved items. Stop at the local handoff; do not call mutation tools or message Luna. Receipts are execution evidence, not drafting assertions.
+Validate payload paths, stable IDs, exact before/after values, operation ordering, and readiness. Settle every decision before marking ready. Hand Luna only ready batches with an explicit mandatory-reading list: `linear-execute/SKILL.md`, shared policy, patch format, receipt guidance, and selected YAML files. Identify comment files as opaque payloads. Keep unresolved work in local drafts outside the execution selection; never leave Luna a content question or a choice to make. Give the user the ready document path. Stop at the local handoff; do not call mutation tools or message Luna. Receipts are execution evidence, not drafting assertions.
