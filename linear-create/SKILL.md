@@ -1,36 +1,33 @@
 ---
 name: linear-create
-description: Draft new Linear issues or batches as local, explicit creation documents for Luna. Use for requirement decomposition and issue authoring, not updates to existing tickets or direct Linear writes.
+description: Draft concise Linear issues from requirements for the user to create manually. Use for new issue authoring and requirement decomposition, not existing ticket updates or Linear writes.
 ---
 
 # Linear Create
 
-Produce complete, reviewable issue definitions that Luna can execute without interpreting requirements. This skill drafts locally; it never writes to Linear or dispatches another session.
+Draft issues the user can copy into Linear. The user manages Linear manually; there is no executor or handoff batch.
 
-Read [shared policy](../linear-execute/references/shared-policy.md) and [creation format](references/creation-format.md) before drafting. Install alongside `linear-update` and `linear-execute`; the executor owns the shared policy.
+## Understand and scope
 
-## Define the work
+- Use supplied requirements, accepted decisions, and the current branch as the baseline. Read only the local context needed to understand the work.
+- Read Linear only when the user asks. Never write to Linear or contact another session.
+- Clarify ambiguities only when they materially change scope or acceptance. Leave routine implementation choices to implementation.
+- Keep one coherent capability per issue. Split independently deliverable outcomes; keep UI, logic, and necessary data changes together. Do not create issues per file, layer, test, or implementation step.
+- For unresolved product decisions, identify the decision briefly rather than inventing requirements or an implementation tree.
 
-- Use the supplied requirements, current checkout, and accepted decisions as the baseline. Read existing issue data only when needed for context, dependencies, or duplicate checks; reuse current evidence.
-- Each issue delivers an independently verifiable capability. Keep its configuration, logic, UI, failure handling, and ordinary tests together. Use checklists for implementation steps; do not create tickets per file, layer, test, or commit.
-- Split independently acceptable outcomes or dependencies that would hold unrelated work open. Use broad parents only for grouping. Do not combine unrelated capabilities merely to reduce issue count.
-- For unresolved ownership, lifecycle, or authority decisions, draft one bounded discovery issue with counterexamples and an explicit decision outcome. Do not invent the downstream implementation tree. Ordinary work does not need a new ADR.
-- Before decomposing foundational changes, read the project's product foundations (such as `docs/product-foundations.md`, when present) and relevant accepted decisions. Cite the decisions that determine scope and dependencies.
-- Cross-feature acceptance may be a separate outcome; ordinary tests stay with implementation. Avoid extra nesting for leftover steps and retrospective completed-work tickets.
-- Integration does not include building the integrated subsystem unless requested. A reference implementation is evidence, not automatic compatibility scope.
-- Clarify ambiguities that change acceptance or scope. State other assumptions; do not promote a proposed solution into an approved requirement.
-- When proposing splits or consolidation, account for every existing requirement, dependency, and historical reference. Produce a local proposal and any genuinely new issue drafts; do not rewrite, close, or recreate existing tickets to bypass their immutable contracts. Assessment alone does not authorize tracker changes.
+## Write for pre-MVP
 
-## Author the requirement contract
-
-Use `[Module] Verb + Object + Outcome` when the project has module conventions. Resolve module names from that project's conventions; do not import another project's closed vocabulary.
-
-Use [the issue template](references/issue-template.md) as the default description format. Its sections are the requirement contract; the YAML creation format is only the execution envelope. Follow the template's reduced form for small fixes rather than filling irrelevant sections. Large work should link design decisions, risks, and dependencies and consider independently acceptable increments.
-
-Write AC before implementation as observable behavior, including important boundaries and regressions. Leave checkboxes unchecked. Separate outcomes from implementation choices unless the latter are accepted constraints. Verification names concrete automated checks, manual steps, and expected evidence; never invent successful results.
+- Use Chinese for issue titles and bodies unless the user requests another language. Follow project title conventions when present; otherwise use a short, concrete action and object.
+- Describe the problem and observable expected result. Use the [compact template and examples](references/issue-template.md) when useful.
+- Cover the core usage path and known material risks. Include essential data consistency requirements when relevant.
+- Do not routinely add failure scenarios, edge-case inventories, compatibility, retries, recovery, monitoring, regression requirements, or test plans. Include them only when the request or a concrete risk makes them necessary.
+- Do not prescribe speculative fallbacks or hide programming errors. Keep expected failures explicit when they matter to the capability.
+- Do not require discovery tickets, ADRs, design documents, or repository-wide investigation for ordinary work.
+- Keep acceptance criteria observable and unchecked. Do not turn implementation steps into acceptance criteria.
+- Add scope exclusions, dependencies, references, or verification instructions only when they resolve a real ambiguity. Do not invent commands or require screenshots as routine evidence.
 
 ## Deliver
 
-Write a one-use batch under `linear-ops/create/` unless the project already has a handoff location. Include explicit values or explicit default/unset treatment for every supported creation field. Unknown required IDs or material requirements make the batch `draft`, not executable.
+Return the title and copyable Markdown body in chat. For multiple issues, present each separately and state only meaningful dependencies.
 
-Before marking ready, validate the description against the issue template, including unchecked AC, and settle every requirement and field value. Check duplicate candidates and dependencies and verify referenced payload files exist. Hand Luna only ready files with an explicit mandatory-reading list: `linear-execute/SKILL.md`, shared policy, creation format, receipt guidance, and selected YAML files. Identify description files as opaque payloads. Keep unresolved work in local drafts outside the execution selection; never deliver it as a pending decision for Luna. Present the ready batch path. Preparing a batch does not publish it. Luna records the resulting issue IDs and URLs in the batch receipt; preserve this mapping after execution.
+Do not create files unless asked. Do not generate YAML envelopes, field IDs, authorization records, receipts, or mandatory metadata. Include project, priority, labels, or other Linear fields only when requested or supplied as requirements.

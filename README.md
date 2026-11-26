@@ -1,12 +1,13 @@
 # Agent Skills
 
-Personal skills for the Linear handoff workflow.
+Personal skills for Linear issue drafting and legacy handoff workflows.
 
-- `linear-create`: draft issue creation batches.
+- `linear-create`: draft concise issues for manual creation in Linear.
 - `linear-update`: draft ticket changes and review walkthroughs.
 - `linear-execute`: execute authorized handoffs as Luna and record receipts.
 
-All three skills use explicit invocation and must be installed together.
+All three skills use explicit invocation. `linear-create` is standalone; the legacy
+`linear-update` and `linear-execute` skills use the handoff workflow.
 Edit the files in this repository; the installation links use the same files.
 
 ## Local installation
