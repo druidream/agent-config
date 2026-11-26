@@ -1,6 +1,0 @@
-interface:
-  display_name: "Linear Execute"
-  short_description: "Execute Luna handoffs and record precise results"
-  default_prompt: "Use $linear-execute to execute the selected Linear handoff files and record results."
-policy:
-  allow_implicit_invocation: false
