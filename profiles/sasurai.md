@@ -6,6 +6,7 @@
 - Use **exactly one** Scope from the active repository's closed set below. For cross-cutting changes, split commits or pick the primary Scope and mention the rest in the body.
 - Do not use `Rules` or `Docs` for runtime or gameplay changes that also touch documentation.
 - If no Scope fits, **stop and ask**. Do not invent prefixes; changing a Scope set requires explicit user approval and a separate `Rules:` update.
+- Include exactly one `Co-authored-by: Agent (Model) <email>` trailer using the committing agent's identity and a single-word model name.
 
 ## Client Scopes (`sasurai`)
 
